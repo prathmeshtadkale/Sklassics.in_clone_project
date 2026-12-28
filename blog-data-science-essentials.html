@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ultimate Guide to Data Science Essentials in 2025 | Sklassics Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --purple-dark: #2c0f4d;
+      --purple-mid: #4a1c82;
+      --blue-accent: #1d4ed8;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-light: #e5e7eb;
+      --bg-page: #f8f9fc;
+      --footer-bg: #110c1c;
+      --footer-card: #1b152a;
+      --footer-border: rgba(255, 255, 255, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Contact Bar (centered) */
+    .top-bar {
+      background: linear-gradient(90deg, #2d0d4e 0%, #3b1263 50%, #2d0d4e 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.95;
+    }
+
+    .top-bar a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      padding-bottom: 4px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--purple-dark); }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple-mid), var(--blue-accent));
+      border-radius: 2px;
+    }
+
+    /* Article Layout */
+    .article-page {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 28px 22px 72px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .btn-back:hover {
+      border-color: #4b1580;
+      color: #4b1580;
+      background: #faf7ff;
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Table of Contents Sidebar */
+    .toc-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 18px 16px;
+      position: sticky;
+      top: 86px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .toc-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc-list a {
+      display: block;
+      font-size: 11.5px;
+      color: #6b7280;
+      line-height: 1.4;
+      padding: 2px 0;
+      transition: color 0.2s;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      color: #4b1580;
+      font-weight: 600;
+    }
+
+    /* Article Content Card */
+    .article-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .article-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f5f3ff;
+      color: #5b21b6;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .article-banner {
+      display: block;
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 auto 28px;
+      border: 1px solid var(--border-light);
+    }
+
+    .article-body h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin: 26px 0 10px;
+      scroll-margin-top: 90px;
+    }
+
+    .article-body p {
+      font-size: 13.5px;
+      color: #374151;
+      margin-bottom: 14px;
+      line-height: 1.72;
+    }
+
+    .article-actions {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .article-actions .btn-back {
+      margin-bottom: 0;
+    }
+
+    .btn-share {
+      padding: 8px 16px;
+      background: #4338ca;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-share:hover {
+      background: #3730a3;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--footer-bg);
+      color: #d1d5db;
+      padding: 60px 22px 24px;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .footer-cta {
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--footer-border);
+      margin-bottom: 44px;
+    }
+
+    .footer-cta h2 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .footer-cta h2 span {
+      background: linear-gradient(90deg, #a78bfa, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subscribe-form { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .subscribe-form input {
+      width: 320px;
+      padding: 12px 16px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .subscribe-form button {
+      padding: 12px 20px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .subscribe-note { margin-top: 8px; font-size: 11px; color: #6b7280; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h3 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 13.5px; color: #e5e7eb; }
+    .footer-links a:hover { color: #a78bfa; }
+
+    .action-cards { display: flex; flex-direction: column; gap: 16px; }
+
+    .action-card {
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .action-card h4 { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+    .action-card p { font-size: 12.5px; color: #9ca3af; margin-bottom: 14px; }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--footer-border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .domain-ticker {
+      border-top: 1px solid var(--footer-border);
+      border-bottom: 1px solid var(--footer-border);
+      padding: 14px 0;
+      margin-bottom: 24px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 28px;
+      font-size: 12px;
+      color: #9ca3af;
+      animation: scroll-left 28s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .footer-bottom-left, .footer-bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phone-pill {
+      padding: 6px 14px;
+      border: 1px solid var(--footer-border);
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .social-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--footer-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .scroll-top-btn {
+      margin-top: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .article-layout,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .toc-card {
+        position: static;
+      }
+      .article-card {
+        padding: 24px 20px;
+      }
+      .article-title {
+        font-size: 25px;
+      }
+      .nav-links { gap: 10px 14px; }
+      .nav-links a { font-size: 13px; }
+    }
+
+    @media (max-width: 520px) {
+      .nav-container,
+      .article-page,
+      .footer { padding-left: 16px; padding-right: 16px; }
+      .footer-cta h2 { font-size: 30px; }
+      .subscribe-form input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Contact Bar -->
+  <div class="top-bar">
+    <a href="tel:+919392732581">📞 +91 9392732581</a>
+    <a href="mailto:info@sklassics.com">✉️ info@sklassics.com</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="logo" href="index.html" aria-label="Sklassics home">
+        <img src="https://sklassics.in/src/assets/logo.png" alt="Sklassics" class="logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Article Page -->
+  <main class="article-page">
+    <a href="blog.html" class="btn-back">← Back to Blogs</a>
+
+    <div class="article-layout">
+      <!-- Sticky Table of Contents -->
+      <aside class="toc-card">
+        <h3>Table of Contents</h3>
+        <ul class="toc-list">
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#basics">1. Understanding the Basics of Data Science</a></li>
+          <li><a href="#programming-tools">2. Essential Programming &amp; Tools</a></li>
+          <li><a href="#ml-ai">3. Machine Learning &amp; AI in Practice</a></li>
+          <li><a href="#visualization">4. Data Visualization &amp; Storytelling</a></li>
+          <li><a href="#cloud-big-data">5. Cloud &amp; Big Data Integration</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </aside>
+
+      <!-- Article Content -->
+      <article class="article-card">
+        <h1 class="article-title">
+          The Ultimate Guide to Data Science Essentials in 2025
+        </h1>
+        <span class="author-pill">👤 Afreen</span>
+
+        <img
+          class="article-banner"
+          src="https://easyfindtrip.com/static/uploads/ChatGPT_Image_Sep_2_2025_03_51_56_PM.png"
+          alt="Data Science Essentials in 2025"
+        />
+
+        <div class="article-body">
+          <h2 id="introduction">Introduction</h2>
+          <p>
+            In the digital age, data has become the most valuable resource in the world, surpassing even oil in its influence on business decisions, innovation, and economic growth. Every application we use—whether it is a social media platform, an e-commerce site, or a health monitoring app—constantly generates massive volumes of data that must be captured, processed, and analyzed to extract insights. In 2025, developers can no longer afford to see data science as a niche skill reserved for statisticians or researchers; instead, it has become a core competency for anyone writing code that interacts with data-driven systems. The reason is simple: the future of software is not just about writing logic to perform tasks, but about creating systems that can understand, learn, and adapt from the data they encounter. For instance, a mobile application that simply records expenses may still be useful, but an application that analyzes those expenses, predicts trends, and provides personalized financial advice powered by data science instantly becomes far more valuable. The industry is moving toward this second type of application, and this shift is why developers who ignore data science risk becoming obsolete. This blog aims to provide a comprehensive roadmap of the essentials of data science that every developer must master in 2025—not to replace data scientists, but to complement them and to empower themselves with skills that make their work smarter, faster, and infinitely more impactful.
+          </p>
+
+          <h2 id="basics">1. Understanding the Basics of Data Science</h2>
+          <p>
+            At its foundation, data science is about extracting meaningful insights from raw data, but the journey from unstructured information to actionable knowledge is far from straightforward. Developers entering this space must appreciate the multi-disciplinary nature of data science: it is not just about coding or mathematics, but a synthesis of statistics, computer science, and business understanding. For example, you may have the technical ability to write a script that processes gigabytes of log files, but without statistical thinking, you might misinterpret patterns that are just noise as significant trends. Similarly, without understanding the domain—say, healthcare or finance—you might build models that are technically correct but practically irrelevant. The basics begin with statistics and probability, which form the language of data science. Knowing concepts like distributions, hypothesis testing, and regression allows you to understand what the data is actually telling you, rather than blindly trusting algorithms. In addition to theory, the process of data collection and cleaning is crucial. Raw data is messy—full of missing values, inconsistencies, and errors—and developers must become skilled at transforming this chaos into clean, structured datasets ready for analysis. Think of this step as laying the foundation for a building: without it, the structure above will crumble. Once the data is prepared, techniques such as exploratory data analysis (EDA) allow you to visualize and summarize the key patterns, guiding you toward deeper insights or the design of machine learning models. Understanding these basics ensures that as a developer, you can see data not just as input or output, but as a rich source of knowledge waiting to be unlocked.
+          </p>
+
+          <h2 id="programming-tools">2. Essential Programming &amp; Tools</h2>
+          <p>
+            While theory forms the backbone of data science, programming and tools are the muscles that make it work in practice. In 2025, Python continues to dominate this field due to its versatility and the breadth of its ecosystem. Libraries such as NumPy and Pandas make it possible to perform everything from basic data manipulation to complex statistical computations with just a few lines of code. For developers already comfortable with Python, the transition into data science becomes smoother, but it requires a shift in mindset: instead of focusing only on application logic, you begin to focus on data flows, transformations, and patterns. Beyond Python, knowledge of SQL is non-negotiable. Even in the era of NoSQL and big data, SQL remains the lingua franca for interacting with structured datasets. Whether you are joining massive tables of customer transactions or writing aggregate queries to detect anomalies, SQL skills allow you to interact with data at scale efficiently. Some developers also explore R, especially for advanced statistical modeling and visualization, though it is often used in specialized niches rather than general software development. In terms of environments, Jupyter Notebooks and Google Colab have become essential for experimentation, allowing you to blend code, visualizations, and narrative text into one interactive document. This makes them invaluable not only for development but also for collaboration with non-technical stakeholders. On the workflow side, mastering ETL (Extract, Transform, Load) processes is key to building pipelines that move data from raw sources into analytics systems. Developers must also become familiar with APIs for data access, cloud-based data warehouses, and even tools like Apache Airflow for orchestrating workflows. Collectively, these tools empower developers to turn theoretical knowledge into practical, reproducible, and scalable solutions that can power real-world applications.
+          </p>
+
+          <h2 id="ml-ai">3. Machine Learning &amp; AI in Practice</h2>
+          <p>
+            If data science is the study of extracting insights, machine learning is the art of teaching computers to learn from those insights. In 2025, this has moved from being a cutting-edge specialty into an everyday expectation. Developers are increasingly required to understand how to apply machine learning not only to research projects but to mainstream applications ranging from recommendation engines on e-commerce sites to fraud detection systems in banking. At a high level, it is critical to grasp the three main paradigms: supervised learning, unsupervised learning, and reinforcement learning. Supervised learning involves training models on labeled data—for example, teaching a system to distinguish between spam and non-spam emails. Unsupervised learning deals with unlabeled data, such as clustering customers into groups based on purchasing behavior. Reinforcement learning, on the other hand, teaches systems to make decisions by rewarding them for good outcomes, a principle that underlies robotics and game AI. In practice, frameworks such as Scikit-learn, TensorFlow, and PyTorch are the go-to tools for implementing these techniques, offering pre-built algorithms as well as the flexibility to design custom models. However, simply applying models is not enough—developers must understand concepts such as overfitting, underfitting, bias, variance, and evaluation metrics to ensure their models are reliable in production. The rise of Generative AI adds another dimension: developers now need to understand how large language models (LLMs), transformers, and diffusion models function, since they power everything from chatbots to image generators. The challenge lies not only in building models but in integrating them into robust systems that perform consistently under real-world conditions. For developers, the takeaway is clear: machine learning and AI are no longer optional add-ons but core competencies that define the applications of the future.
+          </p>
+
+          <h2 id="visualization">4. Data Visualization &amp; Storytelling</h2>
+          <p>
+            Numbers by themselves rarely persuade; what makes an impact is the story those numbers tell. In the world of data science, visualization is the bridge that connects raw analysis to human understanding. Developers must recognize that while they may enjoy working with numbers and algorithms, the decision-makers they present to—whether clients, managers, or executives—often do not. What these stakeholders need are clear, compelling visuals that highlight trends, patterns, and outliers in a way that supports actionable decisions. Tools like Matplotlib, Seaborn, Plotly, Power BI, and Tableau provide the means to transform spreadsheets of figures into charts, dashboards, and interactive visualizations. But true mastery goes beyond just making graphs. Developers must learn the principles of data storytelling: structuring information in a way that draws the viewer's attention to the most important points, eliminating unnecessary clutter, and crafting a narrative that explains not only what is happening but why it matters. For example, rather than simply plotting revenue growth over time, a good visualization might highlight the impact of a marketing campaign, show seasonal fluctuations, and predict future outcomes. In 2025, organizations are increasingly relying on real-time dashboards that allow them to monitor key metrics continuously. Developers with strong visualization skills can design systems that not only display data attractively but also provide interactive features such as drill-downs, filters, and predictive overlays. This transforms static reports into dynamic tools for decision-making. Ultimately, data visualization and storytelling elevate developers from being coders to becoming communicators of insights, enabling them to influence strategy and drive impact at the highest levels.
+          </p>
+
+          <h2 id="cloud-big-data">5. Cloud &amp; Big Data Integration</h2>
+          <p>
+            In the early days of computing, data was small enough to fit on a single machine. Today, however, we are firmly in the era of big data, where datasets can reach terabytes or even petabytes in size, streaming in real-time from IoT sensors, social media platforms, and enterprise systems. For developers, this reality demands a new set of skills in cloud and big data integration. Cloud platforms such as Amazon Web Services (AWS), Google Cloud Platform (GCP), and Microsoft Azure have revolutionized how organizations store and process data, offering tools like AWS S3, BigQuery, and Azure Synapse that handle storage and querying at scales previously unimaginable. But learning to use these platforms is only the beginning. Developers must also become comfortable with distributed computing frameworks such as Apache Spark and Hadoop, which allow for the parallel processing of massive datasets across clusters of machines. Similarly, Apache Kafka has become the backbone of real-time data pipelines, enabling systems to ingest and process streaming data with low latency. Understanding these technologies is not simply about technical capability; it is about scalability and reliability. An application designed for 100 users may work fine on a local database, but when scaled to millions of users generating continuous data, only cloud-native, distributed solutions will suffice. Developers must also explore serverless architectures such as AWS Lambda and Google Cloud Functions, which allow them to build scalable applications without managing infrastructure. By mastering cloud and big data integration, developers position themselves to handle the realities of 2025, where the ability to process massive, dynamic datasets is not a luxury but a necessity. This skill set ensures they can build systems that are not only intelligent but also robust, scalable, and future-ready.
+          </p>
+
+          <h2 id="conclusion">Conclusion</h2>
+          <p>
+            The world in 2025 is defined by data, and the developers who thrive will be those who can harness it effectively. Mastering the essentials of data science—from understanding statistics and programming tools, to building machine learning models, crafting visualizations, and integrating big data in the cloud—is no longer about entering a specialized field. It is about ensuring that you remain relevant as a developer in a landscape where applications are expected to be not just functional, but intelligent and adaptive. By embracing these skills, developers transition from being passive builders of systems to becoming active creators of knowledge and intelligence, capable of influencing decisions and shaping industries. This transformation does not happen overnight; it requires consistent learning, experimentation, and a willingness to bridge disciplines. But the rewards are immense: developers with strong data science skills will not only command higher salaries and greater opportunities but will also play a central role in shaping the future of technology. If you are a developer today, the message is clear—data science is not optional; it is essential.
+          </p>
+        </div>
+
+        <div class="article-actions">
+          <a href="blog.html" class="btn-back">← Back to Blogs</a>
+          <button class="btn-share" id="shareBtn">Share article</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-cta">
+        <h2>Where talent meets<br /><span>opportunity</span></h2>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" placeholder="Subscribe for new courses & offers" required />
+          <button type="submit">Subscribe →</button>
+        </form>
+        <p class="subscribe-note">No spam. Unsubscribe anytime.</p>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Our Domains</h3>
+          <ul class="footer-links">
+            
+            <li><a href="https://sklassics.com/">sklassics.com</a></li>
+            <li><a href="https://sklassicsacademy.com/lms">sklassics-lms.com</a></li>
+            <li><a href="https://sklassics-ai.com/">sklassics-ai.com</a></li>
+            <li><a href="https://sklassicstutor.com/">sklassicstutor.com</a></li>
+            <li><a href="https://sklassics-ai.com/">sklassics-quiz.com</a></li>
+            <li><a href="https://www.hanumancars.com/">hanumancars.com</a></li>
+            <li><a href="https://vlrws.com/">vlrws.com</a></li>
+            <li><a href="https://myleadcontrol.com/">myleadcontrol.com</a></li>
+            <li><a href="https://ganeshseva.com/">ganeshseva.com</a></li>
+            <li><a href="https://durgamatha.com/">durgamatha.com</a></li>
+            <li><a href="https://fruveto.com/">fruveto.com</a></li>
+            <li><a href="https://aharuchi.com/">aharuchi.com</a></li>
+          
+          </ul>
+        </div>
+
+       <div class="footer-col">
+          <h3>Our Services</h3>
+          <ul class="footer-links">
+            <li><a href="https://share.google/KZ3l5sjewn4aQ2eUk">IT Training &amp; Placement Programs</a></li>
+            <li><a href="https://sklassicstech.com/">Professional IT Services</a></li>
+            <li><a href="https://www.hanumancars.com/">Travel Application Services</a></li>
+            <li><a href="https://vlrws.com/">Real Estate Platform Solutions</a></li>
+            <li><a href="https://sklassicstutor.com/">Online &amp; offline Tutoring</a></li>
+          </ul>
+        </div>
+
+        <div class="action-cards">
+          <div class="action-card">
+            <h4>I want to enroll</h4>
+            <p>Find the right course for your learning journey</p>
+            <a href="courses.html" class="btn-ghost">Get Started →</a>
+          </div>
+          <div class="action-card">
+            <h4>I want to teach</h4>
+            <p>Inspire students and share your knowledge</p>
+            <a href="#" class="btn-ghost">Get Started →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-ticker">
+        <div class="ticker-track">
+          <span>sklassics.com</span>
+          <span>sklassics-lms.com</span>
+          <span>sklassics-ai.com</span>
+          <span>sklassicstutor.com</span>
+          <span>sklassics-quiz.com</span>
+          <span>hanumancars.com</span>
+          <span>virws.com</span>
+          <span>myleadcontrol.com</span>
+          <span>ganeshseva.com</span>
+          <span>durgamatha.com</span>
+          <span>fruveto.com</span>
+          <span>aharuchi.com</span>
+          <span>sklassics.com</span>
+          <span>sklassics-lms.com</span>
+          <span>sklassics-ai.com</span>
+          <span>sklassicstutor.com</span>
+          <span>sklassics-quiz.com</span>
+          <span>hanumancars.com</span>
+          <span>virws.com</span>
+          <span>myleadcontrol.com</span>
+          <span>ganeshseva.com</span>
+          <span>durgamatha.com</span>
+          <span>fruveto.com</span>
+          <span>aharuchi.com</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Sklassics Technologies</span>
+          <span>|</span>
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <span>Web Design by Sklassics</span>
+        </div>
+        <div class="footer-bottom-right">
+          <a href="tel:+919392732341" class="phone-pill">+91 9392732341</a>
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+
+      <button class="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to top">
+        ↑
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // Share article button
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: document.title,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (_) {}
+      }
+      navigator.clipboard?.writeText(window.location.href);
+      alert("Article link copied to clipboard!");
+    });
+
+    // Highlight active TOC item on scroll
+    const tocLinks = document.querySelectorAll(".toc-list a");
+    const headings = Array.from(tocLinks).map((link) =>
+      document.querySelector(link.getAttribute("href"))
+    );
+
+    window.addEventListener("scroll", () => {
+      let currentId = headings[0]?.id || "";
+      for (const h of headings) {
+        if (h && h.getBoundingClientRect().top <= 140) {
+          currentId = h.id;
+        }
+      }
+      tocLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    });
+  </script>
+</body>
+</html>

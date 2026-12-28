@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Software Development | Sklassics Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --purple-dark: #2c0f4d;
+      --purple-mid: #4a1c82;
+      --blue-accent: #1d4ed8;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-light: #e5e7eb;
+      --bg-page: #f8f9fc;
+      --footer-bg: #110c1c;
+      --footer-card: #1b152a;
+      --footer-border: rgba(255, 255, 255, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Contact Bar (centered) */
+    .top-bar {
+      background: linear-gradient(90deg, #2d0d4e 0%, #3b1263 50%, #2d0d4e 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      padding-bottom: 4px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-links a.active { color: var(--purple-dark); }
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple-mid), var(--blue-accent));
+      border-radius: 2px;
+    }
+
+    /* Article Layout */
+    .article-page {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 28px 22px 72px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .btn-back:hover {
+      border-color: #4b1580;
+      color: #4b1580;
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Table of Contents Sidebar */
+    .toc-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 18px 16px;
+      position: sticky;
+      top: 86px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .toc-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc-list a {
+      display: block;
+      font-size: 11.5px;
+      color: #6b7280;
+      line-height: 1.4;
+      padding: 2px 0;
+      transition: color 0.2s;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      color: #4b1580;
+      font-weight: 600;
+    }
+
+    /* Article Content Card */
+    .article-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .article-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f5f3ff;
+      color: #5b21b6;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .article-banner {
+      display: block;
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 auto 32px;
+      border: 1px solid var(--border-light);
+    }
+
+    .article-body h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin: 26px 0 10px;
+      scroll-margin-top: 90px;
+    }
+
+    .article-body p {
+      font-size: 13.5px;
+      color: #374151;
+      margin-bottom: 14px;
+      line-height: 1.72;
+    }
+
+    .article-actions {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-share {
+      padding: 8px 16px;
+      background: #4338ca;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-share:hover {
+      background: #3730a3;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--footer-bg);
+      color: #d1d5db;
+      padding: 60px 22px 24px;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .footer-cta {
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--footer-border);
+      margin-bottom: 44px;
+    }
+
+    .footer-cta h2 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .footer-cta h2 span {
+      background: linear-gradient(90deg, #a78bfa, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subscribe-form { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .subscribe-form input {
+      width: 320px;
+      padding: 12px 16px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .subscribe-form button {
+      padding: 12px 20px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .subscribe-note { margin-top: 8px; font-size: 11px; color: #6b7280; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h3 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 13.5px; color: #e5e7eb; }
+
+    .action-cards { display: flex; flex-direction: column; gap: 16px; }
+
+    .action-card {
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .action-card h4 { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+    .action-card p { font-size: 12.5px; color: #9ca3af; margin-bottom: 14px; }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--footer-border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .domain-ticker {
+      border-top: 1px solid var(--footer-border);
+      border-bottom: 1px solid var(--footer-border);
+      padding: 14px 0;
+      margin-bottom: 24px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 28px;
+      font-size: 12px;
+      color: #9ca3af;
+      animation: scroll-left 28s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .footer-bottom-left, .footer-bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phone-pill {
+      padding: 6px 14px;
+      border: 1px solid var(--footer-border);
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .social-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--footer-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .scroll-top-btn {
+      margin-top: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .article-layout,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .toc-card {
+        position: static;
+      }
+      .article-card {
+        padding: 24px 20px;
+      }
+      .article-title {
+        font-size: 25px;
+      }
+      .nav-links { gap: 10px 14px; }
+      .nav-links a { font-size: 13px; }
+    }
+
+    @media (max-width: 520px) {
+      .nav-container,
+      .article-page,
+      .footer { padding-left: 16px; padding-right: 16px; }
+      .footer-cta h2 { font-size: 30px; }
+      .subscribe-form input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Contact Bar -->
+  <div class="top-bar">
+    <a href="tel:+919392732581">📞 +91 9392732581</a>
+    <a href="mailto:info@sklassics.com">✉️ info@sklassics.com</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="logo" href="index.html" aria-label="Sklassics home">
+        <img src="https://sklassics.in/src/assets/logo.png" alt="Sklassics" class="logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Article Page -->
+  <main class="article-page">
+    <a href="blog.html" class="btn-back">← Back to Blogs</a>
+
+    <div class="article-layout">
+      <!-- Sticky Table of Contents -->
+      <aside class="toc-card">
+        <h3>Table of Contents</h3>
+        <ul class="toc-list">
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#rise-of-ai">The Rise of AI Coding Assistants</a></li>
+          <li><a href="#automating-tasks">Automating Repetitive Coding Tasks</a></li>
+          <li><a href="#debugging">Enhanced Debugging and Error Resolution</a></li>
+          <li><a href="#testing-qa">AI in Testing and Quality Assurance</a></li>
+          <li><a href="#devops">The Role of AI in DevOps and Deployment</a></li>
+          <li><a href="#challenges">Challenges and Ethical Considerations</a></li>
+          <li><a href="#future-collaboration">The Future of AI and Human Collaboration in Development</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </aside>
+
+      <!-- Article Content -->
+      <article class="article-card">
+        <h1 class="article-title">
+          AI-Powered Software Development: How Artificial Intelligence is Transforming Coding in 2025
+        </h1>
+        <span class="author-pill">👤 Afreen</span>
+
+        <img
+          class="article-banner"
+          src="https://easyfindtrip.com/static/uploads/ChatGPT_Image_Sep_2_2025_04_06_53_PM.png"
+          alt="AI Coding Assistants"
+        />
+
+        <div class="article-body">
+          <h2 id="introduction">Introduction</h2>
+          <p>
+            In 2025, artificial intelligence has moved far beyond being a buzzword—it has become a core driver of innovation in nearly every industry, and software development is no exception. The emergence of AI-powered coding assistants like GitHub Copilot, ChatGPT for developers, TabNine, Amazon CodeWhisperer, and countless other AI-enhanced tools has changed the way programmers think about writing, testing, deploying, and maintaining code. Where developers once spent hours debugging lines of code or digging through Stack Overflow for answers, they now have intelligent assistants at their fingertips that can suggest entire blocks of optimized code, generate project boilerplates, and even catch security vulnerabilities in real time. This evolution raises both opportunities and challenges for developers worldwide. It empowers them to work faster, collaborate more effectively, and focus on solving complex business problems instead of repetitive coding tasks. However, it also requires developers to adapt to a new way of working, where creativity, critical thinking, and understanding how to guide AI models become more important than memorizing syntax or reinventing well-known solutions.
+          </p>
+
+          <h2 id="rise-of-ai">The Rise of AI Coding Assistants</h2>
+          <p>
+            The emergence of AI coding assistants marks one of the biggest transformations in programming since the creation of IDEs (Integrated Development Environments). Tools like GitHub Copilot can generate entire functions or classes from a short prompt, while ChatGPT can help developers architect full systems by suggesting workflows, database structures, and even integration strategies. This evolution reduces the need for searching Stack Overflow or flipping through documentation, as answers are delivered in real time, directly inside the coding environment. It's a shift toward natural language-driven coding, where developers describe what they want, and AI translates it into executable code. This doesn't just save time; it empowers developers to prototype faster, test ideas quickly, and experiment with new frameworks or languages without steep learning curves.
+          </p>
+          <p>
+            Yet, the real value of these assistants lies in their context awareness. Unlike traditional auto-suggestions, AI tools read the surrounding code, infer the developer's goals, and adapt suggestions accordingly. They can help enforce consistent coding styles, adhere to project conventions, and reduce logical errors during the writing phase itself. For junior developers, these assistants act as tutors—explaining unfamiliar code snippets and providing learning opportunities on the fly. For senior engineers, they become accelerators, freeing up mental energy from mundane tasks and allowing them to focus on architectural decisions. This democratization of coding knowledge ensures that both beginners and experienced professionals can benefit from AI's guidance.
+          </p>
+
+          <h2 id="automating-tasks">Automating Repetitive Coding Tasks</h2>
+          <p>
+            One of the most immediate advantages of AI-powered coding assistants is their ability to eliminate repetitive coding work. In the past, developers had to spend hours writing boilerplate code—setting up authentication flows, CRUD operations, form validations, and database schema definitions. Today, an AI assistant can generate most of these structures with just a single prompt or a short function description. This automation reduces human error, speeds up development, and ensures consistency across large projects where multiple developers are working on similar patterns. By handling these repetitive elements, AI allows programmers to focus on the core business logic, which is where true innovation and differentiation happen. For instance, instead of wasting time writing hundreds of lines of repetitive API endpoints, a developer can let AI handle the scaffolding and dedicate their effort to optimizing the unique features of the application.
+          </p>
+          <p>
+            Beyond generating boilerplate, AI also automates tasks like documentation and test creation. Previously, developers often neglected writing detailed documentation or unit tests because of time pressure. But now, assistants can auto-generate docstrings, API references, and even test cases that align with written code. This improves collaboration between teams, reduces onboarding time for new developers, and creates cleaner, more maintainable codebases. By freeing developers from tedious, repetitive tasks, AI essentially becomes a productivity multiplier—helping teams deliver more features, at higher quality, and in shorter timeframes.
+          </p>
+
+          <h2 id="debugging">Enhanced Debugging and Error Resolution</h2>
+          <p>
+            Debugging has traditionally been one of the most time-consuming aspects of software development, but AI is transforming it into a much smoother process. Modern AI assistants can analyze entire codebases, detect logic inconsistencies, and suggest fixes in real-time. Instead of developers scanning error logs for hours, AI can highlight the exact line where the bug originates and explain the issue in plain language. For example, if a null reference error occurs, the assistant doesn't just display a stack trace; it explains why the variable is null and offers multiple potential solutions. This reduces frustration and accelerates problem resolution, especially for junior developers who may not yet be comfortable with debugging tools.
+          </p>
+          <p>
+            More impressively, AI is now being used to predict bugs before they occur. By analyzing large repositories of open-source projects, these tools learn common coding mistakes and alert developers proactively. They can also identify security vulnerabilities such as SQL injection risks, weak encryption practices, or hardcoded credentials, helping teams write secure code from the start. This shift from reactive debugging to proactive error prevention changes the entire workflow, making code reviews smoother and production deployments far less risky. In essence, AI is evolving from being a helpful debugger into being a guardian of code quality and security.
+          </p>
+
+          <h2 id="testing-qa">AI in Testing and Quality Assurance</h2>
+          <p>
+            In the traditional software lifecycle, testing was often a separate stage, handled by dedicated QA teams who created test cases and reported bugs back to developers. In 2025, AI is revolutionizing this process by embedding testing directly into development. AI-powered testing frameworks can automatically generate test cases based on the code's behavior, ensuring that edge cases and unusual inputs are considered. For example, when a function is written to process user input, AI can automatically create test scenarios for empty fields, invalid formats, or even malicious injection attempts. This tight integration means developers can deploy with confidence, knowing their code has been tested under far more conditions than they could have manually anticipated.
+          </p>
+          <p>
+            Additionally, AI tools are making continuous testing and integration seamless. They can run tests in parallel during every commit, analyze coverage reports, and suggest areas of the codebase that require stronger validation. These systems also improve regression testing by instantly identifying how new changes may break existing features. Instead of spending days writing and updating test scripts, developers can rely on AI to generate, maintain, and execute them at scale. This not only increases the speed of software delivery but also elevates the overall reliability of applications, ensuring end-users experience fewer bugs and smoother interactions.
+          </p>
+
+          <h2 id="devops">The Role of AI in DevOps and Deployment</h2>
+          <p>
+            The influence of AI extends well beyond coding into the realms of DevOps and deployment. Traditional CI/CD pipelines were rule-based and reactive, but AI makes them predictive and adaptive. By analyzing historical deployment data and monitoring real-time system performance, AI can suggest the optimal time to deploy, predict potential server bottlenecks, and allocate resources dynamically. For example, instead of deploying at fixed times, AI might recommend rolling out updates during low-traffic windows, minimizing downtime and reducing user disruption. This intelligence transforms deployments from being risky events into smooth, data-driven processes that adapt to real-world conditions.
+          </p>
+          <p>
+            Moreover, AI-driven DevOps tools are introducing self-healing infrastructure. When an anomaly is detected—such as unusual traffic spikes or memory leaks—AI systems can automatically scale resources, restart failing services, or roll back to previous stable versions without human intervention. This reduces the need for constant monitoring and allows developers to focus on building features instead of firefighting production issues. The result is an infrastructure that is more resilient, adaptive, and cost-efficient. Developers who embrace AI in DevOps not only streamline workflows but also future-proof their applications against unexpected challenges.
+          </p>
+
+          <h2 id="challenges">Challenges and Ethical Considerations</h2>
+          <p>
+            Despite the advantages, the rise of AI-powered coding also presents significant challenges. One of the biggest risks is over-reliance. Developers who blindly trust AI-generated code without understanding it may introduce hidden bugs or performance bottlenecks into their systems. This risk is particularly high for less-experienced developers, who may not have the background to verify whether AI's suggestions are truly optimal. Another challenge is related to intellectual property: since many AI models are trained on public repositories, there are ongoing debates about the legality and originality of AI-generated code. Companies and open-source communities are still defining how ownership and licensing should work in this new ecosystem.
+          </p>
+          <p>
+            Ethical concerns extend beyond code ownership. There are growing questions about bias in AI models, security vulnerabilities introduced by generated snippets, and the potential displacement of entry-level jobs. While AI is unlikely to replace developers entirely, it may reduce demand for juniors who primarily handle repetitive tasks. This makes continuous learning and adaptation more important than ever for developers who want to stay relevant. Balancing AI's productivity benefits with ethical responsibility will be one of the defining challenges for the industry in the coming years.
+          </p>
+
+          <h2 id="future-collaboration">The Future of AI and Human Collaboration in Development</h2>
+          <p>
+            Looking ahead, the relationship between developers and AI will be defined by collaboration, not competition. Just as calculators didn't eliminate mathematicians but freed them to tackle higher-level problems, AI will not replace developers but will instead amplify their creativity and productivity. The developers of the future will be those who know how to guide AI effectively—writing clear prompts, validating results, and integrating suggestions intelligently into their workflows. AI will handle the repetitive mechanics, while humans will focus on system design, innovation, and critical thinking.
+          </p>
+          <p>
+            In fact, the rise of AI coding assistants may give birth to entirely new roles, such as AI code reviewers, AI workflow architects, and human-AI collaboration specialists. These roles will bridge the gap between raw AI capabilities and real-world application needs. The future of software development will not be about choosing between humans and AI but about creating an ecosystem where both work together seamlessly. By embracing this shift, developers will not only stay relevant but will also gain the opportunity to lead the next wave of technological innovation.
+          </p>
+
+          <h2 id="conclusion">Conclusion</h2>
+          <p>
+            AI-powered coding assistants are not just tools; they represent a paradigm shift in how software is conceived, built, and maintained. From automating repetitive tasks and enhancing debugging, to embedding testing and transforming DevOps, AI is reshaping the developer's role at every stage of the lifecycle. But while AI brings speed, accuracy, and scalability, it also requires responsibility, oversight, and ethical awareness. The developers who thrive in this new era will be those who view AI not as a replacement but as a partner—a partner that accelerates their workflow while still leaving the final creative and strategic decisions in human hands. As we step further into 2025, one thing is certain: the future of coding belongs not just to humans or AI, but to the synergy between the two.
+          </p>
+        </div>
+
+        <div class="article-actions">
+          <a href="blog.html" class="btn-back" style="margin-bottom: 0;">← Back to Blogs</a>
+          <button class="btn-share" id="shareBtn">Share article</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-cta">
+        <h2>Where talent meets<br /><span>opportunity</span></h2>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" placeholder="Subscribe for new courses & offers" required />
+          <button type="submit">Subscribe →</button>
+        </form>
+        <p class="subscribe-note">No spam. Unsubscribe anytime.</p>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Our Domains</h3>
+          <ul class="footer-links">
+            
+            <li><a href="https://sklassics.com/">sklassics.com</a></li>
+            <li><a href="https://sklassicsacademy.com/lms">sklassics-lms.com</a></li>
+            <li><a href="https://sklassics-ai.com/">sklassics-ai.com</a></li>
+            <li><a href="https://sklassicstutor.com/">sklassicstutor.com</a></li>
+            <li><a href="https://sklassics-ai.com/">sklassics-quiz.com</a></li>
+            <li><a href="https://www.hanumancars.com/">hanumancars.com</a></li>
+            <li><a href="https://vlrws.com/">vlrws.com</a></li>
+            <li><a href="https://myleadcontrol.com/">myleadcontrol.com</a></li>
+            <li><a href="https://ganeshseva.com/">ganeshseva.com</a></li>
+            <li><a href="https://durgamatha.com/">durgamatha.com</a></li>
+            <li><a href="https://fruveto.com/">fruveto.com</a></li>
+            <li><a href="https://aharuchi.com/">aharuchi.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Our Services</h3>
+          <ul class="footer-links">
+            <li><a href="https://share.google/KZ3l5sjewn4aQ2eUk">IT Training &amp; Placement Programs</a></li>
+            <li><a href="https://sklassicstech.com/">Professional IT Services</a></li>
+            <li><a href="https://www.hanumancars.com/">Travel Application Services</a></li>
+            <li><a href="https://vlrws.com/">Real Estate Platform Solutions</a></li>
+            <li><a href="https://sklassicstutor.com/">Online &amp; offline Tutoring</a></li>
+          </ul>
+        </div>
+        <div class="action-cards">
+          <div class="action-card">
+            <h4>I want to enroll</h4>
+            <p>Find the right course for your learning journey</p>
+            <a href="index.html" class="btn-ghost">Get Started →</a>
+          </div>
+          <div class="action-card">
+            <h4>I want to teach</h4>
+            <p>Inspire students and share your knowledge</p>
+            <a href="#" class="btn-ghost">Get Started →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-ticker">
+        <div class="ticker-track">
+          <span>hanumancars.com</span>
+          <span>virws.com</span>
+          <span>myleadcontrol.com</span>
+          <span>ganeshseva.com</span>
+          <span>durgamatha.com</span>
+          <span>fruveto.com</span>
+          <span>aharuchi.com</span>
+          <span>sklassics.com</span>
+          <span>sklassics-lms.com</span>
+          <span>sklassics-ai.com</span>
+          <span>sklassicstutor.com</span>
+          <span>sklassics-quiz.com</span>
+          <span>hanumancars.com</span>
+          <span>virws.com</span>
+          <span>myleadcontrol.com</span>
+          <span>ganeshseva.com</span>
+          <span>durgamatha.com</span>
+          <span>fruveto.com</span>
+          <span>aharuchi.com</span>
+          <span>sklassics.com</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Sklassics Technologies</span>
+          <span>|</span>
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <span>Web Design by Sklassics</span>
+        </div>
+        <div class="footer-bottom-right">
+          <a href="tel:+919392732341" class="phone-pill">+91 9392732341</a>
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+
+      <button class="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to top">
+        ↑
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // Share article button
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: document.title,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (_) {}
+      }
+      navigator.clipboard?.writeText(window.location.href);
+      alert("Article link copied to clipboard!");
+    });
+
+    // Highlight active TOC item on scroll
+    const tocLinks = document.querySelectorAll(".toc-list a");
+    const headings = Array.from(tocLinks).map((link) =>
+      document.querySelector(link.getAttribute("href"))
+    );
+
+    window.addEventListener("scroll", () => {
+      let currentId = headings[0]?.id || "";
+      for (const h of headings) {
+        if (h && h.getBoundingClientRect().top <= 140) {
+          currentId = h.id;
+        }
+      }
+      tocLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    });
+  </script>
+</body>
+</html>

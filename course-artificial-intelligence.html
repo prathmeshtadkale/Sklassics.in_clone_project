@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artificial Intelligence | Sklassics Courses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --purple-dark: #2c0f4d;
+      --purple-mid: #4a1c82;
+      --blue-accent: #1d4ed8;
+      --navy-bg: #0f172a;
+      --navy-card: #162033;
+      --navy-border: rgba(255, 255, 255, 0.14);
+      --yellow-card: #fde047;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-light: #e5e7eb;
+      --bg-page: #f8f9fc;
+      --footer-bg: #110c1c;
+      --footer-card: #1b152a;
+      --footer-border: rgba(255, 255, 255, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #ffffff;
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Contact Bar (centered) */
+    .top-bar {
+      background: linear-gradient(90deg, #2d0d4e 0%, #3b1263 50%, #2d0d4e 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.95;
+    }
+
+    .top-bar a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      padding-bottom: 4px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--purple-dark); }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple-mid), var(--blue-accent));
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .course-hero {
+      position: relative;
+      border-bottom: 1px solid var(--border-light);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .course-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("https://easyfindtrip.com/static/uploads/d2636e46f3c24c588913568e7421ba4b.webp") center/cover no-repeat;
+      filter: grayscale(100%);
+      z-index: -2;
+    }
+
+    .course-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(248, 249, 252, 0.96) 0%,
+        rgba(248, 249, 252, 0.88) 42%,
+        rgba(248, 249, 252, 0.25) 100%
+      );
+      z-index: -1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 64px 22px 56px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple-mid);
+    }
+
+    .hero-content h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .hero-tagline {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      max-width: 480px;
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .btn-outline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border: 1px solid #9ca3af;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #111827;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-pill:hover {
+      background: var(--purple-dark);
+      border-color: var(--purple-dark);
+      color: #ffffff;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .hero-stat span {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    .hero-badge-wrap {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding-right: 40px;
+    }
+
+    .recording-img {
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.2));
+    }
+
+    .recording-img-sm {
+      width: 165px;
+      margin: 0 auto 12px;
+    }
+
+    /* Program Overview */
+    .overview-section {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 64px 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .section-eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .overview-left h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .overview-left p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .overview-left .btn-outline-pill {
+      margin-top: 10px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: #f9fafb;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .feature-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f3e8ff;
+      color: var(--purple-mid);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Dark Curriculum Section */
+    .curriculum-section {
+      background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 55%, #0b1120 100%);
+      color: #ffffff;
+      padding: 68px 22px 80px;
+    }
+
+    .curriculum-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .curriculum-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .curriculum-header .section-eyebrow {
+      color: #cbd5e1;
+    }
+
+    .curriculum-header h2 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .curriculum-header h2 span {
+      color: #a78bfa;
+    }
+
+    .curriculum-header p {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .curriculum-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .module-item {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .module-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .module-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .module-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .module-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .module-toggle {
+      font-size: 16px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .module-body {
+      display: none;
+      padding: 0 18px 18px 54px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .module-item.open .module-body {
+      display: block;
+    }
+
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .topic-list li {
+      font-size: 12px;
+      color: #cbd5e1;
+      padding-left: 10px;
+      position: relative;
+    }
+
+    .topic-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #a78bfa;
+    }
+
+    /* Sticky Yellow Enrollment Card */
+    .enroll-card {
+      background: var(--yellow-card);
+      color: #111827;
+      border-radius: 14px;
+      padding: 20px 18px;
+      position: sticky;
+      top: 86px;
+      text-align: center;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .enroll-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .online-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      color: #374151;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .enroll-price-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .enroll-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .btn-enroll-action {
+      display: block;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #1f2937;
+      background: transparent;
+      color: #111827;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-enroll-action:hover {
+      background: #111827;
+      color: #ffffff;
+    }
+
+    /* Benefits for Learners */
+    .benefits-section {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 68px 22px 54px;
+    }
+
+    .center-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .center-header h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .center-header h2 span {
+      color: var(--purple-mid);
+    }
+
+    .center-header p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .benefit-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .benefit-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #c4b5fd;
+      color: var(--purple-mid);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .benefit-card h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .benefit-card p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Explore Other Courses */
+    .other-courses-section {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 28px 22px 72px;
+    }
+
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .other-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .other-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .other-card-body {
+      padding: 16px;
+    }
+
+    .other-card-body h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--footer-bg);
+      color: #d1d5db;
+      padding: 60px 22px 24px;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .footer-cta {
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--footer-border);
+      margin-bottom: 44px;
+    }
+
+    .footer-cta h2 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .footer-cta h2 span {
+      background: linear-gradient(90deg, #a78bfa, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subscribe-form { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .subscribe-form input {
+      width: 320px;
+      padding: 12px 16px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .subscribe-form button {
+      padding: 12px 20px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .subscribe-note { margin-top: 8px; font-size: 11px; color: #6b7280; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h3 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 13.5px; color: #e5e7eb; }
+    .footer-links a:hover { color: #a78bfa; }
+
+    .action-cards { display: flex; flex-direction: column; gap: 16px; }
+
+    .action-card {
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .action-card h4 { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+    .action-card p { font-size: 12.5px; color: #9ca3af; margin-bottom: 14px; }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--footer-border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .domain-ticker {
+      border-top: 1px solid var(--footer-border);
+      border-bottom: 1px solid var(--footer-border);
+      padding: 14px 0;
+      margin-bottom: 24px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 28px;
+      font-size: 12px;
+      color: #9ca3af;
+      animation: scroll-left 28s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .footer-bottom-left, .footer-bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phone-pill {
+      padding: 6px 14px;
+      border: 1px solid var(--footer-border);
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .social-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--footer-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .scroll-top-btn {
+      margin-top: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-inner,
+      .overview-section,
+      .curriculum-layout,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .other-grid {
+        grid-template-columns: 1fr;
+      }
+      .enroll-card {
+        position: static;
+      }
+      .hero-badge-wrap {
+        justify-content: flex-start;
+        padding-right: 0;
+      }
+      .nav-links { gap: 10px 14px; }
+      .nav-links a { font-size: 13px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container,
+      .hero-inner,
+      .overview-section,
+      .curriculum-section,
+      .benefits-section,
+      .other-courses-section,
+      .footer { padding-left: 16px; padding-right: 16px; }
+      .hero-content h1 { font-size: 34px; }
+      .overview-grid,
+      .benefits-grid { grid-template-columns: 1fr; }
+      .footer-cta h2 { font-size: 30px; }
+      .subscribe-form input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Contact Bar -->
+  <div class="top-bar">
+    <a href="tel:+919392732581">📞 +91 9392732581</a>
+    <a href="mailto:info@sklassics.com">✉️ info@sklassics.com</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="logo" href="index.html" aria-label="Sklassics home">
+        <img src="https://sklassics.in/src/assets/logo.png" alt="Sklassics" class="logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="courses.html" class="active">Courses</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="course-hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-pill">Course Program</span>
+        <h1>ARTIFICIAL<br />INTELLIGENCE</h1>
+        <div class="hero-tagline">Learn, Build, Excel</div>
+        <p class="hero-desc">
+          Our AI Course introduces you to the concepts, tools, and applications of Artificial Intelligence.
+          Gain practical skills to build intelligent solutions, automate tasks, and solve real-world problems using AI...
+        </p>
+
+        <div class="hero-actions">
+          <a href="checkout.html?course=artificial-intelligence&price=30000" class="btn-outline-pill">Enroll Now →</a>
+          <a href="#curriculum" class="btn-outline-pill">Explore Curriculum ↓</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>11</strong>
+            <span>Curriculum modules</span>
+          </div>
+          <div class="hero-stat">
+            <strong>47</strong>
+            <span>Listed topics</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-badge-wrap">
+        <img
+          src="https://sklassics.in/src/assets/recording.png"
+          alt="Recording Available"
+          class="recording-img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Overview -->
+  <section class="overview-section">
+    <div class="overview-left">
+      <div class="section-eyebrow">Program Overview</div>
+      <h2>What You Will Learn</h2>
+      <p>
+        Our AI Course introduces you to the concepts, tools, and applications of Artificial Intelligence.
+        Gain practical skills to build intelligent solutions, automate tasks, and solve real-world problems using AI technologies.
+        This comprehensive course covers:
+      </p>
+      <p>Explore the curriculum below to review the modules and topics included in this course.</p>
+      <a href="checkout.html" class="btn-outline-pill">Enroll in this Course →</a>
+    </div>
+
+    <div class="overview-grid">
+      <div class="feature-card">
+        <div class="feature-icon">↗</div>
+        <h3>Structured Learning</h3>
+        <p>Follow a clearly organized course curriculum, from foundations to advanced topics.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">▤</div>
+        <h3>Practical Topics</h3>
+        <p>Explore the topics, activities, and examples included in the course modules.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <h3>Progress at a Glance</h3>
+        <p>Review the curriculum in advance and choose the course that matches your goals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✓</div>
+        <h3>Clear Module Breakdown</h3>
+        <p>Expand each module to see the learning material listed for that section.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Complete Curriculum Section -->
+  <section class="curriculum-section" id="curriculum">
+    <div class="curriculum-inner">
+      <div class="curriculum-header">
+        <div class="section-eyebrow">Module-by-Module Learning</div>
+        <h2>Complete <span>Curriculum</span></h2>
+        <p>Open each module to discover the topics it covers.</p>
+      </div>
+
+      <div class="curriculum-layout">
+        <div class="accordion-list" id="accordionList"></div>
+
+        <aside class="enroll-card">
+          <h3>Artificial Intelligence</h3>
+          <span class="online-pill">● Online Course</span>
+
+          <img
+            src="https://sklassics.in/src/assets/recording.png"
+            alt="Recording Available"
+            class="recording-img recording-img-sm"
+          />
+
+          <div class="enroll-price-label">Course enrollment price</div>
+          <div class="enroll-price">₹30,000.00</div>
+
+          <a href="checkout.html?course=artificial-intelligence&price=30000" class="btn-enroll-action">Buy Now →</a>
+          <a href="courses.html" class="btn-enroll-action">Back to Courses</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits for Learners -->
+  <section class="benefits-section">
+    <div class="center-header">
+      <div class="section-eyebrow">Why Choose This Program</div>
+      <h2>Benefits for <span>Learners</span></h2>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-num">1</div>
+        <h3>Topic-by-Topic Learning</h3>
+        <p>Understand what's covered before starting the course.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">2</div>
+        <h3>Transparent Curriculum</h3>
+        <p>Review module outlines and subtopics in one place.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">3</div>
+        <h3>Course Demos</h3>
+        <p>Watch available demo videos before enrolling in the course.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">4</div>
+        <h3>Simple Enrollment</h3>
+        <p>See the current course price and proceed directly to checkout.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Other Courses -->
+  <section class="other-courses-section">
+    <div class="center-header">
+      <div class="section-eyebrow">Keep Learning</div>
+      <h2>Explore Other <span>Courses</span></h2>
+      <p>More courses recommended for you.</p>
+    </div>
+
+    <div class="other-grid">
+      <a href="courses.html" class="other-card">
+        <img src="https://easyfindtrip.com/static/uploads/fa91d3b8e8a648c48ebc4738f99f5285.webp" alt="Data Science" />
+        <div class="other-card-body"><h3>Data Science</h3></div>
+      </a>
+      <a href="courses.html" class="other-card">
+        <img src="https://easyfindtrip.com/static/uploads/577db132b16d4f3d84fe9b27d7f88957.png" alt="Data science Oct batch -1027" />
+        <div class="other-card-body"><h3>Data science Oct batch -1027</h3></div>
+      </a>
+      <a href="courses.html" class="other-card">
+        <img src="https://easyfindtrip.com/static/uploads/c1aef8b4080348a298459ab31e245dfa.png" alt="Data Science + Gen AI" />
+        <div class="other-card-body"><h3>Data Science + Gen AI</h3></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-cta">
+        <h2>Where talent meets<br /><span>opportunity</span></h2>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" placeholder="Subscribe for new courses & offers" required />
+          <button type="submit">Subscribe →</button>
+        </form>
+        <p class="subscribe-note">No spam. Unsubscribe anytime.</p>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Our Domains</h3>
+          <ul class="footer-links">
+           
+            <li><a href="https://sklassics.com/">sklassics.com</a></li>
+            <li><a href="https://sklassicsacademy.com/lms">sklassics-lms.com</a></li>
+            <li><a href="https://sklassics-ai.com/">sklassics-ai.com</a></li>
+            <li><a href="https://sklassicstutor.com/">sklassicstutor.com</a></li>
+            <li><a href="https://sklassics-ai.com/">sklassics-quiz.com</a></li>
+            <li><a href="https://www.hanumancars.com/">hanumancars.com</a></li>
+            <li><a href="https://vlrws.com/">vlrws.com</a></li>
+            <li><a href="https://myleadcontrol.com/">myleadcontrol.com</a></li>
+            <li><a href="https://ganeshseva.com/">ganeshseva.com</a></li>
+            <li><a href="https://durgamatha.com/">durgamatha.com</a></li>
+            <li><a href="https://fruveto.com/">fruveto.com</a></li>
+            <li><a href="https://aharuchi.com/">aharuchi.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Our Services</h3>
+          <ul class="footer-links">
+            <li><a href="https://share.google/KZ3l5sjewn4aQ2eUk">IT Training &amp; Placement Programs</a></li>
+            <li><a href="https://sklassicstech.com/">Professional IT Services</a></li>
+            <li><a href="https://www.hanumancars.com/">Travel Application Services</a></li>
+            <li><a href="https://vlrws.com/">Real Estate Platform Solutions</a></li>
+            <li><a href="https://sklassicstutor.com/">Online &amp; offline Tutoring</a></li>
+          </ul>
+        </div>
+        <div class="action-cards">
+          <div class="action-card">
+            <h4>I want to enroll</h4>
+            <p>Find the right course for your learning journey</p>
+            <a href="courses.html" class="btn-ghost">Get Started →</a>
+          </div>
+          <div class="action-card">
+            <h4>I want to teach</h4>
+            <p>Inspire students and share your knowledge</p>
+            <a href="contact.html" class="btn-ghost">Get Started →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-ticker">
+        <div class="ticker-track">
+          <span>sklassics.com</span>
+          <span>sklassics-lms.com</span>
+          <span>sklassics-ai.com</span>
+          <span>sklassicstutor.com</span>
+          <span>sklassics-quiz.com</span>
+          <span>hanumancars.com</span>
+          <span>virws.com</span>
+          <span>myleadcontrol.com</span>
+          <span>ganeshseva.com</span>
+          <span>durgamatha.com</span>
+          <span>fruveto.com</span>
+          <span>aharuchi.com</span>
+          <span>sklassics.com</span>
+          <span>sklassics-lms.com</span>
+          <span>sklassics-ai.com</span>
+          <span>sklassicstutor.com</span>
+          <span>sklassics-quiz.com</span>
+          <span>hanumancars.com</span>
+          <span>virws.com</span>
+          <span>myleadcontrol.com</span>
+          <span>ganeshseva.com</span>
+          <span>durgamatha.com</span>
+          <span>fruveto.com</span>
+          <span>aharuchi.com</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Sklassics Technologies</span>
+          <span>|</span>
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <span>Web Design by Sklassics</span>
+        </div>
+        <div class="footer-bottom-right">
+          <a href="tel:+919392732341" class="phone-pill">+91 9392732341</a>
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+
+      <button class="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to top">
+        ↑
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const modules = [
+      {
+        title: "Python Programming And Logic Building",
+        topics: [
+          "Introduction And Basics",
+          "Operators",
+          "Conditional Statements",
+          "While Loop",
+          "Lists",
+          "Strings",
+          "For Loops",
+          "Functions",
+          "Dictionary",
+          "Tuple",
+          "Set"
+        ],
+        open: true
+      },
+      { title: "SQL & Databases", topics: ["Relational Databases", "SQL Queries & Joins", "Aggregations & Subqueries"] },
+      { title: "Statistics & Probability", topics: ["Descriptive Statistics", "Probability Distributions", "Hypothesis Testing"] },
+      { title: "R Programming", topics: ["R Basics & Data Frames", "Statistical Analysis in R", "Data Visualization"] },
+      { title: "Machine Learning Algorithms", topics: ["Supervised Learning", "Unsupervised Learning", "Model Evaluation"] },
+      { title: "Data Preprocessing And Feature Engineering", topics: ["Handling Missing Data", "Encoding & Scaling", "Feature Selection"] },
+      { title: "Natural language Processing", topics: ["Text Preprocessing", "Sentiment Analysis", "Transformers Overview"] },
+      { title: "Deep Learning", topics: ["Neural Networks", "CNNs & RNNs", "Training & Regularization"] },
+      { title: "Computer Vision", topics: ["Image Processing", "Object Detection", "Image Classification"] },
+      { title: "Gen AI", topics: ["LLMs & Prompt Engineering", "RAG Workflows", "AI Agents"] },
+      { title: "Projects", topics: ["End-to-End AI Capstone Project", "Model Deployment & Presentation"] }
+    ];
+
+    const accordionList = document.getElementById("accordionList");
+
+    modules.forEach((mod, index) => {
+      const item = document.createElement("div");
+      item.className = `module-item${mod.open ? " open" : ""}`;
+      item.innerHTML = `
+        <button type="button" class="module-header" aria-expanded="${Boolean(mod.open)}">
+          <span class="module-title-wrap">
+            <span class="module-num">${index + 1}</span>
+            <span class="module-title">${mod.title}</span>
+          </span>
+          <span class="module-toggle">${mod.open ? "−" : "+"}</span>
+        </button>
+        <div class="module-body">
+          <ul class="topic-list">
+            ${mod.topics.map((t) => `<li>${t}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+
+      const btn = item.querySelector(".module-header");
+      const icon = item.querySelector(".module-toggle");
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        icon.textContent = isOpen ? "−" : "+";
+      });
+
+      accordionList.appendChild(item);
+    });
+  </script>
+</body>
+</html>

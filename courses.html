@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sklassics | Best IT Training & Courses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --purple-dark: #2c0f4d;
+      --purple-mid: #4a1c82;
+      --blue-accent: #1d4ed8;
+      --price-bg: #eef2ff;
+      --price-text: #1d4ed8;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-light: #e5e7eb;
+      --bg-page: #f8f9fc;
+      --footer-bg: #110c1c;
+      --footer-card: #1b152a;
+      --footer-border: rgba(255, 255, 255, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Contact Bar (centered) */
+    .top-bar {
+      background: linear-gradient(90deg, #2d0d4e 0%, #3b1263 50%, #2d0d4e 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.95;
+    }
+
+    .top-bar a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      padding-bottom: 4px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--purple-dark); }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple-mid), var(--blue-accent));
+      border-radius: 2px;
+    }
+
+    /* Courses Section */
+    .courses-section {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 40px 22px 70px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .title-underline {
+      width: 68px;
+      height: 3.5px;
+      margin: 0 auto 24px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #4f1d82, #2563eb);
+    }
+
+    .search-bar {
+      max-width: 660px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .search-bar button {
+      background: linear-gradient(90deg, #4b1580, #1d4ed8);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 24px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .results-count {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Courses Grid */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .course-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(44, 15, 77, 0.1);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+      background-color: #1e1b4b;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-price {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--price-bg);
+      color: var(--price-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .btn-preview {
+      display: block;
+      text-align: center;
+      width: 100%;
+      padding: 9px 14px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1f2937;
+      cursor: pointer;
+    }
+
+    .btn-preview:hover {
+      background: linear-gradient(90deg, #4b1580, #1d4ed8);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--footer-bg);
+      color: #d1d5db;
+      padding: 60px 22px 24px;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .footer-cta {
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--footer-border);
+      margin-bottom: 44px;
+    }
+
+    .footer-cta h2 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .footer-cta h2 span {
+      background: linear-gradient(90deg, #a78bfa, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subscribe-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .subscribe-form input {
+      width: 300px;
+      padding: 12px 16px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .subscribe-form button {
+      padding: 12px 20px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h3 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 13.5px;
+      color: #e5e7eb;
+    }
+
+    .action-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .action-card {
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .action-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .action-card p {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--footer-border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .domain-ticker {
+      border-top: 1px solid var(--footer-border);
+      border-bottom: 1px solid var(--footer-border);
+      padding: 14px 0;
+      margin-bottom: 24px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 28px;
+      font-size: 12px;
+      color: #9ca3af;
+      animation: scroll-left 28s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .footer-bottom-left,
+    .footer-bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phone-pill {
+      padding: 6px 14px;
+      border: 1px solid var(--footer-border);
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .social-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--footer-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .scroll-top-btn {
+      margin-top: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--footer-card);
+      border: 1px solid var(--footer-border);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1120px) {
+      .courses-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .courses-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 10px 14px; }
+      .nav-links a { font-size: 13px; }
+    }
+    @media (max-width: 520px) {
+      .nav-container,
+      .courses-section,
+      .footer { padding-left: 16px; padding-right: 16px; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .footer-cta h2 { font-size: 30px; }
+      .subscribe-form input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Contact Bar -->
+  <div class="top-bar">
+    <a href="tel:+919392732581">📞 +91 9392732581</a>
+    <a href="mailto:info@sklassics.com">✉️ info@sklassics.com</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="logo" href="index.html" aria-label="Sklassics home">
+        <img src="https://sklassics.in/src/assets/logo.png" alt="Sklassics" class="logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="courses.html" class="active">Courses</a></li>
+        <li><a href="workshops.html">Workshops</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Courses Section -->
+  <main class="courses-section">
+    <div class="section-header">
+      <h1>Our Courses</h1>
+      <div class="title-underline"></div>
+
+      <form class="search-bar" id="searchForm">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search for courses"
+          aria-label="Search for courses"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="results-count" id="resultsCount">26 results</div>
+    </div>
+
+    <div class="courses-grid" id="coursesGrid"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-cta">
+        <h2>Where talent meets<br /><span>opportunity</span></h2>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" placeholder="Subscribe for new courses & offers" required />
+          <button type="submit">Subscribe →</button>
+        </form>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Our Domains</h3>
+          <ul class="footer-links">
+          <ul>
+            <li><a href="https://sklassics.com/">sklassics.com</a></li>
+            <li><a href="https://sklassicsacademy.com/lms">sklassics-lms.com</a></li>
+            <li><a href="https://sklassics-ai.com/">sklassics-ai.com</a></li>
+            <li><a href="https://sklassicstutor.com/">sklassicstutor.com</a></li>
+            <li><a href="https://sklassics-ai.com/">sklassics-quiz.com</a></li>
+            <li><a href="https://www.hanumancars.com/">hanumancars.com</a></li>
+            <li><a href="https://vlrws.com/">vlrws.com</a></li>
+            <li><a href="https://myleadcontrol.com/">myleadcontrol.com</a></li>
+            <li><a href="https://ganeshseva.com/">ganeshseva.com</a></li>
+            <li><a href="https://durgamatha.com/">durgamatha.com</a></li>
+            <li><a href="https://fruveto.com/">fruveto.com</a></li>
+            <li><a href="https://aharuchi.com/">aharuchi.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Our Services</h3>
+          <ul class="footer-links">
+            <li><a href="https://share.google/KZ3l5sjewn4aQ2eUk">IT Training &amp; Placement Programs</a></li>
+            <li><a href="https://sklassicstech.com/">Professional IT Services</a></li>
+            <li><a href="https://www.hanumancars.com/">Travel Application Services</a></li>
+            <li><a href="https://vlrws.com/">Real Estate Platform Solutions</a></li>
+            <li><a href="https://sklassicstutor.com/">Online &amp; offline Tutoring</a></li>
+          </ul>
+        </div>
+
+        <div class="action-cards">
+          <div class="action-card">
+            <h4>I want to enroll</h4>
+            <p>Find the right course for your learning journey</p>
+            <a href="courses.html" class="btn-ghost">Get Started →</a>
+          </div>
+          <div class="action-card">
+            <h4>I want to teach</h4>
+            <p>Inspire students and share your knowledge</p>
+            <a href="contact.html" class="btn-ghost">Get Started →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-ticker">
+        <div class="ticker-track">
+          <span>sklassics.com</span>
+          <span>sklassics-lms.com</span>
+          <span>sklassics-ai.com</span>
+          <span>sklassicstutor.com</span>
+          <span>sklassics-quiz.com</span>
+          <span>hanumancars.com</span>
+          <span>virws.com</span>
+          <span>myleadcontrol.com</span>
+          <span>ganeshseva.com</span>
+          <span>durgamatha.com</span>
+          <span>fruveto.com</span>
+          <span>aharuchi.com</span>
+          <span>sklassics.com</span>
+          <span>sklassics-lms.com</span>
+          <span>sklassics-ai.com</span>
+          <span>sklassicstutor.com</span>
+          <span>sklassics-quiz.com</span>
+          <span>hanumancars.com</span>
+          <span>virws.com</span>
+          <span>myleadcontrol.com</span>
+          <span>ganeshseva.com</span>
+          <span>durgamatha.com</span>
+          <span>fruveto.com</span>
+          <span>aharuchi.com</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Sklassics Technologies</span>
+          <span>|</span>
+          <a href="#">Privacy Policy</a>
+          <span>|</span>
+          <span>Web Design by Sklassics</span>
+        </div>
+        <div class="footer-bottom-right">
+          <a href="tel:+919392732341" class="phone-pill">+91 9392732341</a>
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+
+      <button class="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to top">
+        ↑
+      </button>
+    </div>
+  </footer>
+
+  <!-- All 26 Courses -->
+  <script>
+    const courses = [
+      { title: "Artificial Intelligence", desc: "Our AI Course introduces you to the concepts, tools, and applications of Artificial Intelligence. Gain practical skills to build intelligent solutions, automate tasks, and solve real-world problems using AI technologies.", price: "₹30,000.00", img: "https://easyfindtrip.com/static/uploads/d2636e46f3c24c588913568e7421ba4b.webp", url: "course-artificial-intelligence.html" },
+      { title: "Big Data Analytics", desc: "Accelerate your career and become a skilled Big Data expert through our comprehensive Big Data Course. Gain expertise in essential skills like data analysis, data engineering, and big data technologies.", price: "₹30,000.00", img: "https://easyfindtrip.com/static/uploads/0e697c8fa1f240f59ce67985acbc3623.webp", url: "https://sklassics.in/courses/big-data-analytics" },
+      { title: "Business Analytics", desc: "Our comprehensive Business Analytics program, led by industry veterans, will transform you from data novice to analytics pro in 100 days.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/335441a67d6842e9bec553480024178f.webp", url: "https://sklassics.in/courses/business-analytics" },
+      { title: "C Programming", desc: "Start your programming journey with C, one of the most powerful and foundational programming languages. Covers everything from basic syntax to advanced concepts.", price: "₹5,000.00", img: "https://easyfindtrip.com/static/uploads/bd9a3407095d423585ec5d4fd9fad815.webp", url: "https://sklassics.in/courses/c-programming" },
+      { title: "Data Analytics", desc: "Dive deep into the world of Data Analytics with this comprehensive course designed to equip you with the skills to analyze, interpret, and draw actionable insights.", price: "₹10,000.00", img: "https://easyfindtrip.com/static/uploads/bff1660b1c5042b2b706f4029ce64e38.webp", url: "https://sklassics.in/courses/data-analytics" },
+      { title: "Data Science", desc: "Propel your career and become a data scientist with our comprehensive Data Science Course. Gain expertise in Python, SQL, Excel, Machine Learning, Power BI, and Gen AI.", price: "₹30,000.00", img: "https://easyfindtrip.com/static/uploads/fa91d3b8e8a648c48ebc4738f99f5285.webp", url: "https://sklassics.in/courses/data-science" },
+      { title: "Data Science + Gen AI", desc: "This comprehensive 4-month course is designed to take you from core programming to building autonomous AI systems.", price: "₹30,000.00", img: "https://easyfindtrip.com/static/uploads/c1aef8b4080348a298459ab31e245dfa.png", url: "https://sklassics.in/courses/data-science-gen-ai" },
+      { title: "Data Science Full Stack", desc: "Covers SQL, Power BI, statistics, Python for data analysis, machine learning, deep learning, and NLP with real-world datasets.", price: "₹45,000.00", img: "https://easyfindtrip.com/static/uploads/0a98c751e8af4d75ace0a1d94cac1786.webp", url: "https://sklassics.in/courses/data-science-full-stack" },
+      { title: "Data science Oct batch -1027", desc: "Live course equipping you with core skills in Python, SQL, Power BI, Machine Learning, and Deep Learning.", price: "₹15,000.00", img: "https://easyfindtrip.com/static/uploads/577db132b16d4f3d84fe9b27d7f88957.png", url: "https://sklassics.in/courses/september-special-data-science-course" },
+      { title: "Deep Learning", desc: "Advance your expertise with our Deep Learning course covering neural networks, CNNs, RNNs, and modern AI architectures.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/4cb40c6ea188444baa3843439ef037cc.webp", url: "https://sklassics.in/courses/deep-learning" },
+      { title: "Excel", desc: "Master Microsoft Excel from basic formulas to advanced data analysis techniques and visualization dashboards.", price: "₹10,000.00", img: "https://easyfindtrip.com/static/uploads/9c0e1c091d8245ad8e964782862649dc.webp", url: "https://sklassics.in/courses/excel" },
+      { title: "GEN AI HANDS-ON WORKSHOP", desc: "End-to-end RAG chatbot: data ingestion, chunking, embeddings, vector DB, retrieval, grounding, guardrails, and deployment.", price: "₹999.00", img: "https://easyfindtrip.com/static/uploads/248fe4e1ba984907a1e39da03a7fa349.png", url: "https://sklassics.in/courses/build-your-first-chatbot-model-by-rag" },
+      { title: "Gen AI Oct Batch 1029", desc: "Learn how LLMs, Prompt Engineering, Retrieval-Augmented Generation (RAG), and AI Agents work through real-world projects.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/534a8a4b04544096ab1d8520a11796cd.jpg", url: "https://sklassics.in/courses/gen-ai-120-days-course" },
+      { title: "HTML CSS & Java Script", desc: "Jumpstart your web development career with HTML for structure, CSS for styling, and JavaScript for interactivity.", price: "₹1,999.00", img: "https://easyfindtrip.com/static/uploads/d01388d04a8645179e911739b91ae12e.webp", url: "https://sklassics.in/courses/python-basics" },
+      { title: "JAVA PROGRAMMING", desc: "Start your developer career by selecting our Java Course, taught by industrial experts with hands-on projects.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/c914f15409c04293b32c041d8252f2fa.webp", url: "https://sklassics.in/courses/java-programming" },
+      { title: "Java Full Stack", desc: "Become a Java Full Stack Developer focusing on Java, Spring Boot, React/Angular, databases, and API development.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/60f7b752db914c06a8ba48c0d79e03b2.webp", url: "https://sklassics.in/courses/java-full-stack" },
+      { title: "Machine Learning", desc: "Gain expertise in data analysis, machine learning algorithms, model building, and real-world implementation.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/e3a5c972486a47bfb5a80229d152d10a.webp", url: "https://sklassics.in/courses/machine-learning" },
+      { title: "Machine Learning Workshop", desc: "Step into the world of smart systems with our 5-day ML Workshop using real-world data and practical workflows.", price: "₹899.00", img: "https://easyfindtrip.com/static/uploads/0daf6e0fd8434b039fbef867851b43d4.png", url: "https://sklassics.in/courses/machine-learning-workshop" },
+      { title: "ML+DL Workshop", desc: "Learn core ML concepts, neural networks, and see live demos of industry-level projects using Python.", price: "₹999.00", img: "https://easyfindtrip.com/static/uploads/cbb32bbe53fa47d4974442cb6c696cca.png", url: "https://sklassics.in/courses/ml-dl-workshop" },
+      { title: "Natural Language Processing", desc: "Hands-on 7-day NLP Workshop covering sentiment analysis, chatbots, and transformer models.", price: "₹499.00", img: "https://easyfindtrip.com/static/uploads/90c80d28ff474485a0fa84d5e87ef0ea.png", url: "https://sklassics.in/courses/natural-language-processing-2" },
+      { title: "Natural Language Processing", desc: "Comprehensive NLP course covering textual tokenization, sentiment analysis, machine translation, and speech recognition.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/883bde27653f45398a6fd218d34c4292.webp", url: "https://sklassics.in/courses/natural-language-processing" },
+      { title: "Power BI", desc: "Master data modeling, visual analytics, report generation, and interactive dashboards with Power BI.", price: "₹5,000.00", img: "https://easyfindtrip.com/static/uploads/1bead92526024036aacd0f8f9aa0277d.webp", url: "https://sklassics.in/courses/power-bi" },
+      { title: "Python Full Stack", desc: "Build dynamic websites and applications using Python, HTML, CSS, JavaScript, Django, and Flask.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/f5f28ac1d4504354a86bb95e1a532b04.webp", url: "https://sklassics.in/courses/python-full-stack" },
+      { title: "R PROGRAMMING", desc: "Turn beginners into skilled R programmers for data analysis, statistics, and Business Intelligence.", price: "₹10,000.00", img: "https://easyfindtrip.com/static/uploads/17d544f4ae154b418dc10a671e1c2560.webp", url: "https://sklassics.in/courses/r-programming" },
+      { title: "SQL", desc: "Master structured query language, focusing on basic and advanced SQL techniques for relational databases.", price: "₹10,000.00", img: "https://easyfindtrip.com/static/uploads/ca0f4fdf04bf4ac291d90ac47cb5e3f6.webp", url: "https://sklassics.in/courses/sql" },
+      { title: "Tableau", desc: "Transform data into captivating stories with Tableau dashboard design, chart creation, and data manipulation.", price: "₹20,000.00", img: "https://easyfindtrip.com/static/uploads/a0a2208fc620408a88df2a2f7837aed8.webp", url: "https://sklassics.in/courses/tableau" }
+    ];
+
+    const grid = document.getElementById("coursesGrid");
+    const resultsCount = document.getElementById("resultsCount");
+    const searchInput = document.getElementById("searchInput");
+    const searchForm = document.getElementById("searchForm");
+
+    function renderCourses(list) {
+      grid.innerHTML = "";
+      resultsCount.textContent = `${list.length} result${list.length !== 1 ? "s" : ""}`;
+
+      list.forEach((course) => {
+        const card = document.createElement("article");
+        card.className = "course-card";
+
+        const isExternal = course.url && /^https?:\/\//i.test(course.url);
+        const actionControl = course.url
+          ? `<a class="btn-preview" href="${course.url}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ""}>Preview</a>`
+          : `<button type="button" class="btn-preview" onclick="alert('Previewing: ${course.title.replace(/'/g, "\\'")}')">Preview</button>`;
+
+        card.innerHTML = `
+          <img class="card-image" src="${course.img}" alt="${course.title}" loading="lazy" />
+          <div class="card-body">
+            <h2 class="card-title">${course.title}</h2>
+            <p class="card-desc">${course.desc}</p>
+            <span class="card-price">${course.price}</span>
+            ${actionControl}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterCourses() {
+      const q = searchInput.value.trim().toLowerCase();
+      renderCourses(courses.filter((c) =>
+        c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)
+      ));
+    }
+
+    searchForm.addEventListener("submit", (e) => { e.preventDefault(); filterCourses(); });
+    searchInput.addEventListener("input", filterCourses);
+
+    renderCourses(courses);
+  </script>
+</body>
+</html>
